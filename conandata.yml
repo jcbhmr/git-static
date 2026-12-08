@@ -1,0 +1,4 @@
+sources:
+  "2.56.1":
+    url: "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.gz"
+    sha256: "fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761"

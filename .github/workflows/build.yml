@@ -1,0 +1,16 @@
+name: Build
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_call:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh repo clone "$GITHUB_REPOSITORY" . -- --revision "$GITHUB_SHA" --depth 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
+      - run: 
