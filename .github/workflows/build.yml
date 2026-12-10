@@ -9,9 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: gh repo clone "$GITHUB_REPOSITORY" . -- --revision "$GITHUB_SHA" --depth 1
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
-      - shell: nix-shell -p pkgsStatic.git --run {0}
-        run: git --version
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+      - run: ./build.bash
