@@ -13,7 +13,7 @@ ln -s ~/.local/share/zig/zig ~/.local/bin/zig
 
 # Install Ninja
 sudo apt-get update
-sudo apt-get install ninja-build
+sudo apt-get install -y ninja-build
 
 # Install Meson
 uv tool install meson
@@ -27,5 +27,5 @@ echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://ap
 sudo apt-get update
 test -f /usr/share/doc/kitware-archive-keyring/copyright ||
 sudo rm /usr/share/keyrings/kitware-archive-keyring.gpg
-sudo apt-get install kitware-archive-keyring
-sudo apt-get install cmake
+sudo apt-get install -y kitware-archive-keyring
+sudo apt-get install -y cmake
